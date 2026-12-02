@@ -18,7 +18,7 @@ dependencies {
     implementation("org.postgresql:postgresql:42.7.4")
     implementation("com.pgvector:pgvector:0.1.6")
 
-    // JSON serialization for OpenAI API requests/responses
+    // JSON serialization for Ollama embedding API requests/responses
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
