@@ -1,6 +1,6 @@
 # PDF文書のRAG検索プロトタイプ
 
-[![CI](https://github.com/wongi-jeong/java-kotlin-mcp-server-prototype/actions/workflows/ci.yml/badge.svg)](https://github.com/wongi-jeong/java-kotlin-mcp-server-prototype/actions/workflows/ci.yml)
+[![CI](https://github.com/wongi-jeong/pdf-rag-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/wongi-jeong/pdf-rag-mcp-server/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
