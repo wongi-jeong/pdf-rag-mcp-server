@@ -1,4 +1,4 @@
-# MCP PDF検索サーバー
+# PDF文書のRAG検索プロトタイプ
 
 [![CI](https://github.com/wongi-jeong/java-kotlin-mcp-server-prototype/actions/workflows/ci.yml/badge.svg)](https://github.com/wongi-jeong/java-kotlin-mcp-server-prototype/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -6,19 +6,21 @@
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
 ![pgvector](https://img.shields.io/badge/pgvector-PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 
-PDFを置くだけで自動的に索引を作り、AIアシスタントから内容を検索できるようにするMCP（Model Context Protocol）サーバーです。
+PDF文書を対象にしたRAG（検索拡張生成）の検索部分を、一から実装したプロトタイプです。PDFを置くと自動で埋め込みを作ってPostgreSQL（pgvector）に保存し、質問に近い箇所を取り出します。埋め込みはOllamaでローカルに生成するため、文書を外部のサービスに送りません。検索はMCP（Model Context Protocol）のツールとして公開し、AIアシスタントから呼び出せます。
 
 | 項目 | 内容 |
 |---|---|
 | 期間 | 2026年6月（約3週間） |
-| 位置づけ | 研修期間中に、MCPの学習のために一人で作った試作 |
+| 位置づけ | 研修期間中に、RAGとMCPの学習のために一人で作った試作 |
 | 担当 | 設計から実装、Dockerでの実行環境まですべて |
 
-한국어: [README.ko.md](README.ko.md)
+韓国語版: [README.ko.md](README.ko.md)
 
 ![pdf_searchツールの呼び出し](docs/demo-1.png)
 
 ## 見てほしいところ
+
+コード内のコメントは韓国語です。
 
 | 場所 | 内容 |
 |---|---|
@@ -29,7 +31,7 @@ PDFを置くだけで自動的に索引を作り、AIアシスタントから内
 
 ## 作った理由
 
-研修でMCPを扱うことになり、仕様を読むだけでなく、実際に作って理解するために始めました。社内文書の検索を想定した題材を決め、サーバーを一から作って動かしています。サンプルのPDFは架空の内容で、実在の企業のデータは含みません。
+研修でAIと業務システムの連携を扱うことになり、RAGの仕組みを資料で読むだけでなく、実際に作って理解するために始めました。社内文書の検索を想定し、文書の分割、埋め込み、保存、検索までを一から実装しています。MCPは、作った検索をAIアシスタントから試すための入口として使いました。サンプルのPDFは架空の内容で、実在の企業のデータは含みません。
 
 ## 仕組み
 
@@ -37,7 +39,7 @@ PDFを置くだけで自動的に索引を作り、AIアシスタントから内
 
 | サービス | 役割 |
 |---|---|
-| mcp-server（Kotlin、Ktor） | MCPサーバー。ツールは`pdf_search`、`echo`、`add` |
+| mcp-server（Kotlin、Ktor） | 検索をMCPのツールとして公開。ツールは`pdf_search`、`echo`、`add` |
 | minio | PDFの保管。追加と削除をWebhookで通知 |
 | ollama | 埋め込みの生成（`nomic-embed-text`、768次元） |
 | pgvector（PostgreSQL） | 埋め込みの保存と検索（HNSWインデックス） |
@@ -96,8 +98,8 @@ pdf_search(query="会社の駐車場ルール", min_score=0.6)
 
 | 領域 | 技術 |
 |---|---|
+| 検索と索引 | Java 21, PostgreSQL, pgvector（HNSWインデックス） |
 | MCPサーバー | Kotlin 2.4, Ktor 3.4, MCP Kotlin SDK 0.13 |
-| 検索と索引 | Java 21, PostgreSQL, pgvector |
 | 埋め込み | Ollama（nomic-embed-text） |
 | ストレージ | MinIO（S3互換） |
 | 実行環境とCI | Docker Compose, Caddy, GitHub Actions |
