@@ -27,7 +27,7 @@ PDF文書を対象にしたRAG（検索拡張生成）の検索部分を、RAG�
 | [MinioWebhook.kt](kotlin-server/src/main/kotlin/com/example/mcp/MinioWebhook.kt) | ファイルの追加と削除を受け取り、インデックスを更新する処理 |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | 本番を想定した構成での権限分離とHTTPSの設定（韓国語） |
 
-コメント、ログ、ツールの説明文は韓国語です。
+コメント、ログ、ツールの説明文は韓国語です。検索結果のラベルは日本語で出力します。
 
 ## 作った理由
 
@@ -75,14 +75,14 @@ MCPの入出力はKotlin、検索とインデックス作成のロジックはJa
 # 意味とキーワードの両方で一致（日本語の質問）
 pdf_search(query="残業アラートメールは誰に届きますか？", top_k=2)
 
-[pdfs/samples/acme_timetrack_manual_ja.pdf | chunk #0 | score 0.71 | match hybrid]
+[pdfs/samples/acme_timetrack_manual_ja.pdf | チャンク #0 | 類似度 0.71 | マッチ hybrid]
 受信者の権限が「総務」または「システム」のとき全部門の情報が、
 「所属長」のとき自部門の情報のみが送信されます。
 
 # 韓国語の質問で日本語の文書を取得
 pdf_search(query="야간 근무 시간은 어떻게 집계돼?", top_k=1)
 
-[pdfs/samples/acme_timetrack_manual_ja.pdf | chunk #0 | score 0.63 | match vector]
+[pdfs/samples/acme_timetrack_manual_ja.pdf | チャンク #0 | 類似度 0.63 | マッチ vector]
 設定した開始・終了の間の労働時間を「深夜」時間として集計します。
 
 # 関係のない質問は除外
@@ -90,7 +90,7 @@ pdf_search(query="会社の駐車場ルール", min_score=0.6)
 → 検索結果がありません。
 ```
 
-出力のラベルは実際には韓国語（청크、유사도、매칭）で、ここでは英語に置き換えています。本文は該当部分の抜粋で、スコアは環境によって変わります。
+本文は該当部分の抜粋で、スコアは環境によって変わります。
 
 ![検索結果にもとづく回答](docs/demo-2.png)
 

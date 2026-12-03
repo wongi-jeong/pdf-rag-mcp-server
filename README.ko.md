@@ -80,7 +80,7 @@ MCP 클라이언트(예: Claude 데스크톱/Cowork 커넥터)를 `http://localh
 샘플 PDF(`pdfs/samples/`)가 색인된 상태에서 MCP 클라이언트로 `pdf_search`를 호출한 예시입니다.
 
 ![pdf_search 도구 호출](docs/demo-1.png)
-*① MCP 클라이언트가 `pdf_search`를 호출 — 질의와 top_k 파라미터.*
+*① MCP 클라이언트가 `pdf_search`를 호출 — 서버가 돌려준 검색 결과(청크·유사도·매칭 경로).*
 
 ![검색 결과 기반 응답](docs/demo-2.png)
 *② 검색된 청크로 답변 — 출처·유사도·매칭 경로(hybrid) 표시.*
@@ -92,20 +92,22 @@ MCP 클라이언트(예: Claude 데스크톱/Cowork 커넥터)를 `http://localh
 # 의미 + 키워드 하이브리드 (일본어 질의)
 pdf_search(query="残業アラートメールは誰に届きますか？", top_k=2)
 
-[pdfs/samples/acme_timetrack_manual_ja.pdf | 청크 #0 | 유사도 0.71 | 매칭 hybrid]
+[pdfs/samples/acme_timetrack_manual_ja.pdf | チャンク #0 | 類似度 0.71 | マッチ hybrid]
 受信者の権限が「総務」または「システム」のとき全部門の情報が、
 「所属長」のとき自部門の情報のみが送信されます。
 
 # 교차 언어 (한국어 질의 → 일본어 문서 회수)
 pdf_search(query="야간 근무 시간은 어떻게 집계돼?", top_k=1)
 
-[pdfs/samples/acme_timetrack_manual_ja.pdf | 청크 #0 | 유사도 0.63 | 매칭 vector]
+[pdfs/samples/acme_timetrack_manual_ja.pdf | チャンク #0 | 類似度 0.63 | マッチ vector]
 設定した開始・終了の間の労働時間を「深夜」時間として集計します。
 
 # 무관한 질의는 컷오프(min_score)로 제외
 pdf_search(query="회사 주차장 이용 규정", min_score=0.6)
-→ 검색 결과가 없습니다.
+→ 検索結果がありません。
 ```
+
+결과 라벨(チャンク=청크, 類似度=유사도, マッチ=매칭)과 "결과 없음" 메시지는 일본어로 출력됩니다.
 
 ## 스모크 테스트
 

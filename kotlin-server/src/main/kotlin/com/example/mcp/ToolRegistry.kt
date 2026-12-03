@@ -128,10 +128,10 @@ private fun Server.registerPdfTools() {
             .fold(
                 onSuccess = { results ->
                     if (results.isEmpty()) {
-                        return@fold CallToolResult(content = listOf(TextContent("검색 결과가 없습니다.")))
+                        return@fold CallToolResult(content = listOf(TextContent("検索結果がありません。")))
                     }
                     val body = results.joinToString("\n\n---\n\n") { r ->
-                        "[${r.objectKey()} | 청크 #${r.chunkIndex()} | 유사도 ${"%.4f".format(r.score())} | 매칭 ${r.matchSource()}]\n${r.content()}"
+                        "[${r.objectKey()} | チャンク #${r.chunkIndex()} | 類似度 ${"%.4f".format(r.score())} | マッチ ${r.matchSource()}]\n${r.content()}"
                     }
                     CallToolResult(content = listOf(TextContent(body)))
                 },
