@@ -90,9 +90,9 @@ MCP 클라이언트(예: Claude 데스크톱/Cowork 커넥터)를 `http://localh
 
 ```text
 # 의미 + 키워드 하이브리드 (일본어 질의)
-pdf_search(query="残業アラートメールは誰に届きますか？", top_k=2)
+pdf_search(query="残業アラートメール 送信先")
 
-[pdfs/samples/acme_timetrack_manual_ja.pdf | チャンク #0 | 類似度 0.71 | マッチ hybrid]
+[pdfs/samples/acme_timetrack_manual_ja.pdf | チャンク #0 | 類似度 0.6190 | マッチ hybrid]
 受信者の権限が「総務」または「システム」のとき全部門の情報が、
 「所属長」のとき自部門の情報のみが送信されます。
 
